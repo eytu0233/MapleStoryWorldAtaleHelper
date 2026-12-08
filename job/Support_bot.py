@@ -187,6 +187,8 @@ class MoveToExitCommand(Command):
             self._queue.put(self)
             return
 
+        self.interrupt_event.wait(5)
+
         if abs(self._char.map_x - target_x) <= self._EXACT_TOL:
             _logger.info(f'[MoveToExit] 到達目標位置 x={self._char.map_x:.3f}')
             self._queue.put(self._next_command())

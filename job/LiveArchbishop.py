@@ -12,8 +12,8 @@ from util.logger import MSLogger
 _logger = MSLogger('LiveArchbishop')
 
 _BUFF_INTERVAL = 270   # 秒
-_MOVE_X_MIN    = 0.48
-_MOVE_X_MAX    = 0.54
+_MOVE_X_MIN    = 0.46
+_MOVE_X_MAX    = 0.50
 _MOVE_X_TOL    = 0.01
 _MAP_CONFIG    = os.path.join(os.path.dirname(__file__), '..', 'maps', 'map_dragon_nest.json')
 

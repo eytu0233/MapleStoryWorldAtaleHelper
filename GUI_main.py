@@ -24,6 +24,7 @@ from job.NightLord101 import NightLord101
 from lab102roomTask import Lab102RoomTask
 from job.Archbishop import Archbishop
 from job.Support_bot import SupportBot
+from job.ThunderBreaker import ThunderBreaker
 from discord_bot.discord_bot import DiscordBot
 from util.logger import MSLogger
 
@@ -34,6 +35,7 @@ CONFIG_FILE = "config/config.json"
 HOTKEY_MAP = [
     ("F1",  "新版弓手 (BowmasterMapSeparate)"),
     ("F2",  "弓手 (BowmasterTask)"),
+    ("F3",  "雷霆破壞者 (ThunderBreaker)"),
     ("F4",  "補師機器人 (SupportBot)"),
     ("F5",  "活7 (LiveArchbishop)"),
     ("F6",  "地圖測試 (MapTestTask)"),
@@ -421,6 +423,9 @@ def on_press(key):
     if key.name == 'f2':
         _logger.info("F2 - BowmasterTask")
         bowmaster_task.toggle()
+    if key.name == 'f3':
+        _logger.info("F3 - ThunderBreaker")
+        thunder_breaker_task.toggle()
     if key.name == 'f4':
         _logger.info("F4 - SupportBot")
         support_bot_task.toggle()
@@ -454,8 +459,9 @@ def on_press(key):
 
 # ── 初始化 Tasks ─────────────────────────────────────────────
 bowmaster_map_separate_task = BowmasterMapSeparate()
-bowmaster_task   = BowmasterTask()
-support_bot_task = SupportBot()
+bowmaster_task        = BowmasterTask()
+thunder_breaker_task  = ThunderBreaker()
+support_bot_task      = SupportBot()
 archbishop_task  = Archbishop()
 night_lord_task      = NightLord()
 live_archbishop_task = LiveArchbishop()
